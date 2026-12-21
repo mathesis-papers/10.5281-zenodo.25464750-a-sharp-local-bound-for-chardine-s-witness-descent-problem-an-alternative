@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 69963,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "8be512542a6fdd4c6e2241271c71faf6847cb1cfba28a32319e5bfea9fe25ee2",
+      "sha256": "8be512542a6fdd4c6e2241271c71faf6847cb1cfba28a32319e5bfea9fe25ee2"
+    },
+    "source": {
+      "bytes": 6309,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "1307a5ce732799af69a8d9938f58b438b8f74d859d44b2537f44df18ad1e6dd3",
+      "sha256": "1307a5ce732799af69a8d9938f58b438b8f74d859d44b2537f44df18ad1e6dd3"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "For Chardine’s open Problem 9.2 (arXiv:2612.03291v1, §9, p. 11), we give an elementary alternative to the stronger solutions of AFTD (9 and 13 December 2026, §3 of [3, 4]) and Kapre (13 December 2026, Theorem 1 of [5]). Comparing two witness windows bounds the number of witnessed rises in a finite sign walk by three halves the number of descents. We determine the exact local cost of repeated rises and show that finite words, periodic words and stationary sign processes have the same best constant.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 2,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "66c0f99123a0bab23a4d7bbc921275969dfa4d61",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/66c0f99123a0bab23a4d7bbc921275969dfa4d61/D5/S3/Combinatorics/Games/ChardineThreeHalves.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 69963,
+      "sha256": "8be512542a6fdd4c6e2241271c71faf6847cb1cfba28a32319e5bfea9fe25ee2",
+      "url": "/api/v1/collected-papers/chardine-2026-problem-9-2/files/pdf?version=2"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-20T22:22:15.354263536Z",
+    "record": "chardine-2026-problem-9-2",
+    "repository_name": "10.5281-zenodo.25464750-a-sharp-local-bound-for-chardine-s-witness-descent-problem-an-alternative",
+    "source": {
+      "bytes": 6309,
+      "sha256": "1307a5ce732799af69a8d9938f58b438b8f74d859d44b2537f44df18ad1e6dd3",
+      "url": "/api/v1/collected-papers/chardine-2026-problem-9-2/files/source?version=2"
+    },
+    "title": "A sharp local bound for Chardine’s witness–descent problem: An alternative proof alongside the solutions of AFTD and Kapre",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-20T22:22:15.354263536Z",
+        "revision": "2",
+        "version": 2,
+        "version_label": null
+      }
+    ],
+    "work": "chardine-2026-problem-9-2"
+  }
+}

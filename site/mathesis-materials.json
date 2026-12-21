@@ -1,0 +1,14 @@
+{
+  "doi": null,
+  "reading": {
+    "en": "https://papers.trureturing.org/10.5281-zenodo.25464750-a-sharp-local-bound-for-chardine-s-witness-descent-problem-an-alternative/en/",
+    "zh": "https://papers.trureturing.org/10.5281-zenodo.25464750-a-sharp-local-bound-for-chardine-s-witness-descent-problem-an-alternative/zh/"
+  },
+  "repository_url": "https://github.com/mathesis-papers/10.5281-zenodo.25464750-a-sharp-local-bound-for-chardine-s-witness-descent-problem-an-alternative",
+  "schema": "mathesis.materials.v1",
+  "site_url": "https://papers.trureturing.org/10.5281-zenodo.25464750-a-sharp-local-bound-for-chardine-s-witness-descent-problem-an-alternative/",
+  "slides": [],
+  "version": 2,
+  "visualizations": [],
+  "work": "chardine-2026-problem-9-2"
+}

@@ -1,0 +1,312 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={A sharp local bound for Chardine's witness-descent problem: An alternative proof alongside the solutions of AFTD and Kapre},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Witnessed rises in finite sign walks; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{A sharp local bound for Chardine's\\witness--descent problem\\[3pt]
+\large An alternative proof alongside the solutions of AFTD and Kapre}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{19 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For Chardine's open Problem~9.2 (arXiv:2612.03291v1, \S9, p.~11),
+we give an elementary alternative to the stronger solutions of
+AFTD (9 and 13 December 2026, \S3 of \cite{six,seven}) and Kapre
+(13 December 2026, Theorem~1 of \cite{K}).
+Comparing two witness windows bounds the number of witnessed rises
+in a finite sign walk by three halves the number of descents.
+We determine the exact local cost of repeated rises and show that
+finite words, periodic words and stationary sign processes have
+the same best constant.
+\end{abstract}
+
+\section{Witnesses and charges}
+
+How many up-steps can a single descent help to explain? Chardine's
+Proposition~7.2 gives a bound of two on average by charging each witnessed
+up-step to a descent in one of two ways \cite[p.~9]{C}. We keep this
+assignment and show that when both charges fall on a single descent,
+the walk has enough other descents to lower the average to $3/2$.
+
+Let $u_0,\ldots,u_N$ be integers with $u_{i+1}-u_i\in\{-1,1\}$ for
+$0\le i<N$. Step $t$ starts at $u_t$. As in \cite[Definition~3.1, p.~4]{C},
+a time $0\le s<t$ \emph{witnesses} step $t$ if
+\[
+  u_t=u_s+1 \qquad\text{and}\qquad
+  \sum_{s\le i<t}(u_i-u_s)=-1.
+\]
+Thus the mean height from $s$ through $t$, inclusive, is $u_s$.
+Write $W$ for the number of up-steps with at least one witness, counting
+each such step once, and $D$ for the number of down-steps.
+
+Chardine's problem, labelled ``open'' in \cite[p.~11]{C}, reads
+``Prove that $W\le cD$ for some $c<2$.'' By averaging over bands of six
+and seven heights, AFTD obtained $c=4/3$ and $9/7$, respectively
+\cite[\S\S3--4]{six,seven}. Kapre's search backwards from a first
+violation gives $6/5$ \cite[pp.~1--3]{K}. Here the argument uses
+only the relative areas of two windows and a count by height.
+
+\begin{theorem}\label{main}
+For every such walk, $2W\le 3D$.
+\end{theorem}
+
+Let $n_r$ count descents from height $r$. A witnessed up-step from $q$
+has a witness at $q-1$. Its window visits a height below $q-1$, since
+the sum is negative, so it contains a descent from $q-1$. Assign the
+up-step as follows.
+\begin{itemize}
+\item If there was an earlier descent from $q+1$, charge the last one.
+Count this charge in $a_{q+1}$.
+\item Otherwise charge a descent from $q-1$ in the window.
+Count this charge in $b_{q-1}$.
+\end{itemize}
+Between two rises from $q$ there is a descent from $q+1$. Thus the first
+rule uses distinct descents, and the second can apply only to the first
+rise from $q$. In particular,
+\begin{equation}\label{basic}
+ a_r\le n_r,\qquad b_r\le\min(1,n_r),\qquad
+ a_{r+2}>0\ \Longrightarrow\ n_r>0.
+\end{equation}
+The last implication uses the descent in the witness window even when
+the first rule applies.
+
+\section{Comparing two windows}
+
+The counts $b_r$ and $a_{r+2}$ both concern rises from $r+1$.
+If there is just one descent from $r$, their witnesses must all precede
+or coincide with that descent. This puts a restriction on the intervening
+height.
+
+\begin{lemma}\label{area}
+If $n_r=b_r=1$ and the sole descent from $r$ occurs at time $e$,
+then at least $3a_{r+2}$ descents from $r+1$ occur strictly before $e$.
+\end{lemma}
+
+\begin{proof}
+Suppose $m=a_{r+2}>0$. Let $b$ be the rise time counted by $b_r$ and
+$t$ the last rise time counted by $a_{r+2}$. All $m$ rises counted by
+$a_{r+2}$ follow $b$, since no descent from $r+2$ precedes $b$.
+Take witnesses $s$ for $b$ and $v$ for $t$. Both windows contain $e$,
+so $s,v\le e<b<t$ and $u_s=u_v=r$.
+
+Put $F(j)=\sum_{i<j}(u_i-r)$, with indices starting at zero.
+The witness equations $F(b)-F(s)=F(t)-F(v)=-1$ give
+\begin{equation}\label{identity}
+ F(v)-F(s)=F(t)-F(b)\ge 3m.
+\end{equation}
+Indeed, the walk stays at or above $r$ from $b$ onwards, since a
+further descent from $r$ is impossible. In $[b,t)$ we have the rise
+at $b$ and the first $m-1$ rises counted by $a_{r+2}$. Each contributes
+the two successive heights $r+1,r+2$, worth $1+2$ in the sum.
+The pairs are disjoint and end before $t$ because $u_t=r+1$.
+
+From the earlier of $s,v$ up to $e$ the walk also stays at or above
+$r$, so $F$ is nondecreasing there. Hence \eqref{identity} forces $s<v$.
+The walk cannot reach $r+2$ between $s$ and $v$, since returning to
+$r$ at $v$ would require a descent from $r+2$ before $b$. It therefore
+alternates between $r$ and $r+1$ on $[s,v]$. Each unit of $F(v)-F(s)$
+counts a descent from $r+1$ before $v\le e$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Give each descent three units and each charge a cost of two.
+The balance at height $r$ is
+\[
+       c_r=3n_r-2(a_r+b_r).
+\]
+By \eqref{basic}, the only negative balance is $-1$, when
+$n_r=a_r=b_r=1$. Call such a height deficient. For $n_r\ge2$
+we have $c_r\ge n_r-2$.
+
+Process the heights in decreasing order. If $x$ units of unpaid cost
+arrive at $r$, pass on $y=\max(0,x-c_r)$ units. Send them to $r-2$
+unless $r-2$ is deficient, in which case send them to $r-1$.
+
+We verify by descending induction that each height sends at most one
+unit, and sends only if $a_r>0$. Assume this for all higher levels.
+An arrival from $r+2$ requires $n_r>0$ by \eqref{basic} and skips
+deficient destinations by the rule. An arrival from $r+1$ means that
+$r-1$ is deficient and $a_{r+1}>0$. Lemma~\ref{area} applied at $r-1$
+then gives $n_r\ge3$. Thus a deficient height receives nothing and sends
+one unit. At every other height $x\le2$, with $x=2$ possible only
+when $n_r\ge3$ and hence $c_r\ge1$. So $y\le1$.
+If $a_r=0$, then $c_r\ge n_r$, which covers all arrivals by the
+same bounds. This proves the induction, starting above all descents.
+
+Every transfer therefore ends at a height with a descent. There are
+finitely many such heights, and the total sent equals the total received.
+Summing $c_r\ge x-y$ gives $3D-2W\ge0$. If there are no descents,
+\eqref{basic} gives $W=0$ directly.
+\end{proof}
+
+\section{The exact cost of repeated rises}
+
+\begin{proposition}\label{sharp}
+For every integer $m\ge0$, among walks with $n_r=b_r=1$ and $a_{r+2}=m$,
+the minimum number of descents from $r+1$ before the sole descent
+from $r$ is $3m$. If $m>0$ and the minimum is attained, the segment
+from the first to the last witnessed rise from $r+1$, excluding
+the last step, is $(+-)^m$.
+\end{proposition}
+
+\begin{proof}
+Lemma~\ref{area} gives the lower bound. In case of equality with $m>0$,
+\eqref{identity} is tight. The $m$ pairs therefore exhaust all positive
+terms on $[b,t)$. Each visit to $r+2$ in a pair must be followed by
+a return to $r+1$, as a higher visit would contribute another positive
+term. Each return is the next paired departure or time $t$, for the
+same reason.
+
+For attainment translate $r$ to zero. Start at zero and take the word
+\[
+  (+-)^{3m}\;\bigl[-(-+)^m+\bigr]\;+\; (+-)^m\;+ .
+\]
+The first $3m$ bounces give exactly $3m$ descents from one.
+The bracketed excursion contributes the sole descent from zero
+and has area $-1-3m$ relative to zero. Thus the sum of departure
+heights before the first of the final $m+1$ rises from one is
+$-1$ and increases by three between successive rises.
+For $0\le j\le m$, the sum before rise $j$ is $3j-1$.
+The visit to zero after $3j$ initial bounces had sum $3j$ and hence
+witnesses that rise. The first of these rises precedes every descent
+from two, and each subsequent rise follows one.
+\end{proof}
+
+\section{Changing the class of walks}
+
+For a two-sided sign sequence take $u_0=0$ and recover the other heights
+by its increments. Allow witnesses at any earlier integer time.
+A stationary law on the signs is a probability distribution invariant
+under shifting the indices. Write $p$ for the probability of a witnessed
+rise at time zero and $d$ for that of a descent.
+
+\begin{corollary}\label{stationary}
+For each $c\ge1$ the following inequalities are equivalent.
+\begin{enumerate}
+\item Every finite word satisfies $W\le cD$.
+\item Every stationary law satisfies $p\le cd$.
+\item In every periodic sign sequence of positive mean, the number
+of witnessed rises per period is at most $c$ times the number of
+descents per period.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Let $p_K$ restrict $p$ to witnesses at distance at most $K$.
+In a segment of $N>K$ steps, the last $N-K$ positions contribute
+at least $(N-K)p_K$ in expectation to the internally witnessed count.
+Hence (1) gives $(N-K)p_K\le cNd$. First let $N$ tend to infinity,
+then let $K$ tend to infinity. Every witness has finite distance,
+so $p_K$ increases to $p$. This proves (2). Choosing a phase uniformly
+proves (3), since a shift changes heights by a common translation
+after reindexing. Finally, a finite violation has more rises than
+descents. Its periodic repetition has positive mean and preserves
+every internal witness, contradicting (3).
+\end{proof}
+
+In particular the periodic question in \cite[p.~10]{C} at $c=1$
+is equivalent to Conjecture~7.3. If almost surely every rise is
+witnessed, then $p=1-d$ and the drift $1-2d$ is at most
+$(c-1)/(c+1)$. This gives $1/5$ by Theorem~\ref{main} and $1/11$
+by Kapre \cite{K}, even without requiring every witnessed step to rise.
+These bounds leave the existence of a climber undecided.
+
+For Chardine's game, Theorem~7.1 of \cite[p.~9]{C} bounds the reach
+rate by the same expression and the upper limit of $a(N)/N^2$ for
+Recam\'an's sequence \cite{OEIS} by half of it. Thus $c=3/2$ gives
+$1/5$ and $1/10$ respectively, and answers the $8/5$ entry in the
+table there. The latter growth bound improves the hand estimate
+$3/26$ but is weaker than Chardine's search bound $1/14$
+\cite[Theorems~5.1 and 5.2, pp.~6--7]{C}. Kapre obtains $1/22$
+from $6/5$ \cite[p.~1]{K} and $1/38$ using the full game rule
+\cite[pp.~1--2]{growth}.
+
+\section{Equality in the block examples}
+
+Chardine checked concatenations of up to eight blocks
+\cite[\S7.1, p.~10]{C}. Here is a direct area proof of AFTD's
+extended result \cite[\S4, Lemma~1]{blocksref}.
+
+\begin{proposition}\label{blocks}
+Every concatenation of $C=\texttt{+}$, $A=\texttt{-+++}$ and $B=\texttt{-{}-++++-+++}$
+satisfies $W=D$.
+\end{proposition}
+
+\begin{proof}
+The singleton $C$ contributes neither an internal witness nor a descent.
+Index each block from zero and start it at height zero.
+The height lists for $A$ and $B$ are respectively
+\[
+ (0,-1,0,1,2)\qquad\text{and}\qquad(0,-1,-2,-1,0,1,2,1,2,3,4).
+\]
+The following lists give all relative
+areas for sources one below each rising target, in order of source time.
+A dash denotes no source.
+\[
+\begin{array}{c|rrrrrrr}
+ A:\ t&1&2&3\\
+ \text{areas}&\text{--}&0&-1,0\\ \midrule
+ B:\ t&2&3&4&5&7&8&9\\
+ \text{areas}&\text{--}&0&-1,0&-4,0&-1,3&1,0&-1,0
+\end{array}
+\]
+So the internal witnesses already give one and three rises respectively.
+
+A source before the current block lies strictly below its starting
+height $h$, since each block ends at a strict maximum. The area relative
+to that source up to the current boundary is nonnegative. Indeed, for
+a block of length $L$, the suffix areas $\sum_{i=s}^{L-1}(u_i-u_s)$
+for $A,B$ in order $0\le s<L$ are $(0,3,1,0)$ and
+$(5,14,22,15,9,4,0,3,1,0)$ respectively. For $C$ the only suffix area is zero. Each intervening whole
+block adds a nonnegative area, by the $s=0$ entries and its higher start.
+
+An earlier source can witness only a rise from $q\le h$.
+Among the internally unwitnessed rises of this kind, the possibilities
+are $t=0$ in $C$, $t=1,2$ in $A$ and $t=2,3$ in $B$. The areas from the current
+boundary up to these times relative to $q-1$ are respectively
+$0$, $2,1$ and $5,3$. Adding the preceding area cannot give $-1$.
+\end{proof}
+
+\paragraph{Scope.}
+The Lean theorem \texttt{result} in
+\href{https://github.com/the-omega-institute/trureturing/blob/66c0f99123a0bab23a4d7bbc921275969dfa4d61/D5/S3/Combinatorics/Games/ChardineThreeHalves.lean}{\texttt{ChardineThreeHalves.lean}}
+proves Theorem~\ref{main} for any initial integer height and every
+finite prefix. Its lemma \texttt{collision} gives Lemma~\ref{area}.
+Proposition~\ref{sharp}, Corollary~\ref{stationary} and the block
+calculation in Proposition~\ref{blocks} are written proofs. The general inequality $W\le D$ of
+\cite[Conjecture~7.3, p.~9]{C} remains a separate question.
+
+\begin{thebibliography}{9}
+\bibitem{C} Cl\'ement Chardine, \emph{Recam\'an's sequence at high altitude},
+\href{https://arxiv.org/abs/2612.03291v1}{arXiv:2612.03291v1} (2026).
+\bibitem{blocksref} AFTD, \href{https://rainwangphy.github.io/aftd-platform/blog/2026-12-08-op-2872-2/}{\emph{Classification of equality cases in the shallow witness-descent inequality for finite sign words}}, 8 December 2026.
+\bibitem{six} AFTD, \href{https://rainwangphy.github.io/aftd-platform/blog/2026-12-09-arxiv-2612-03291-3/}{\emph{Witnessed up-steps in finite integer unit-step walks are at most four-thirds the down-steps}}, 9 December 2026.
+\bibitem{seven} AFTD, \href{https://rainwangphy.github.io/aftd-platform/blog/2026-12-13-op-2872/}{\emph{In every finite integer walk the number of witnessed rises is at most nine sevenths of the descents}}, 13 December 2026.
+\bibitem{K} S.~Kapre, \href{https://sarveshkapre.com/papers/witnessed-rise-bound/witnessed-rise-bound.pdf}{\emph{A six-fifths bound for witnessed rises and the growth of Recam\'an's sequence}}, 13 December 2026.
+\bibitem{growth} S.~Kapre, \href{https://sarveshkapre.com/papers/recaman-nineteen/recaman-nineteen.pdf}{\emph{A $1/38$ growth bound for Recam\'an's sequence}}, 15 December 2026.
+\bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of
+Integer Sequences}, \href{https://oeis.org/A005132}{A005132},
+Recam\'an's sequence.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}

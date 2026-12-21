@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it."
+title: "A sharp local bound for Chardine’s witness–descent problem: An alternative proof alongside the solutions of AFTD and Kapre"
+authors:
+  - name: "Haobo Ma"
+  - name: "Wenlin Zhang"
+date-released: "2026-12-20"
+version: "2"
+url: "https://mathesis-omega-research.apps.chrono-ai.fun/papers/chardine-2026-problem-9-2?version=2"
+license: "CC-BY-4.0"
