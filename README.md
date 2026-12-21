@@ -5,13 +5,15 @@
 For Chardine’s open Problem 9.2 (arXiv:2612.03291v1, §9, p. 11), we give an elementary alternative to the stronger solutions of AFTD (9 and 13 December 2026, §3 of [3, 4]) and Kapre (13 December 2026, Theorem 1 of [5]). Comparing two witness windows bounds the number of witnessed rises in a finite sign walk by three halves the number of descents. We determine the exact local cost of repeated rises and show that finite words, periodic words and stationary sign processes have the same best constant.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25464751](https://doi.org/10.5281/zenodo.25464751)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25464750](https://doi.org/10.5281/zenodo.25464750)
 - License: CC-BY-4.0
 - Version: 2
 - Mathesis record: [chardine-2026-problem-9-2](https://mathesis-omega-research.apps.chrono-ai.fun/papers/chardine-2026-problem-9-2?version=2)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). A sharp local bound for Chardine’s witness–descent problem: An alternative proof alongside the solutions of AFTD and Kapre. Mathesis, version 2. https://mathesis-omega-research.apps.chrono-ai.fun/papers/chardine-2026-problem-9-2?version=2
+Haobo Ma, Wenlin Zhang (2026). A sharp local bound for Chardine’s witness–descent problem: An alternative proof alongside the solutions of AFTD and Kapre. Mathesis, version 2. https://doi.org/10.5281/zenodo.25464751
 
 ## Statement progress
 
